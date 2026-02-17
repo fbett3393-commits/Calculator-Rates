@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Money Converter</title>
+
+<style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body{
+        height:100vh;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    }
+
+    .container{
+        width:100%;
+        max-width:400px;
+        background:#111;
+        padding:30px;
+        border-radius:20px;
+        box-shadow:0 0 40px rgba(0,255,150,0.3);
+        text-align:center;
+    }
+
+    h1{
+        color:#00ff99;
+        margin-bottom:20px;
+    }
+
+    .input-group{
+        margin-bottom:20px;
+        text-align:left;
+    }
+
+    label{
+        color:#aaa;
+        font-size:14px;
+    }
+
+    input{
+        width:100%;
+        padding:12px;
+        margin-top:5px;
+        border:none;
+        border-radius:10px;
+        font-size:18px;
+        background:#222;
+        color:#00ff99;
+        outline:none;
+    }
+
+    input:focus{
+        box-shadow:0 0 10px #00ff99;
+    }
+
+    .rate{
+        margin-top:10px;
+        color:#888;
+        font-size:14px;
+    }
+
+    footer{
+        margin-top:20px;
+        color:#555;
+        font-size:12px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>USD ⇄ KES</h1>
+
+    <div class="input-group">
+        <label>US Dollar ($)</label>
+        <input type="number" id="usd" placeholder="Enter USD">
+    </div>
+
+    <div class="input-group">
+        <label>Kenyan Shilling (KSh)</label>
+        <input type="number" id="kes" placeholder="Enter KES">
+    </div>
+
+    <div class="rate">
+        Exchange Rate: 1 USD = 129 KSh
+    </div>
+
+    <footer>
+        Offline Money Calculator
+    </footer>
+</div>
+
+<script>
+    const usdInput = document.getElementById("usd");
+    const kesInput = document.getElementById("kes");
+
+    const rate = 129; // You can change this manually anytime
+
+    usdInput.addEventListener("input", function() {
+        let usd = parseFloat(usdInput.value);
+        if (!isNaN(usd)) {
+            kesInput.value = (usd * rate).toFixed(2);
+        } else {
+            kesInput.value = "";
+        }
+    });
+
+    kesInput.addEventListener("input", function() {
+        let kes = parseFloat(kesInput.value);
+        if (!isNaN(kes)) {
+            usdInput.value = (kes / rate).toFixed(2);
+        } else {
+            usdInput.value = "";
+        }
+    });
+</script>
+
+</body>
+  </html>
